@@ -27,8 +27,7 @@ func manage_move(delta:float) -> void:
 	var direction = Vector2(x,y)
 	if direction == Vector2(0,0) : 
 		return 
-		
-		
+	
 	var correction_pos = tile_manager.Update(direction)
 	if correction_pos == Vector2(0,0) :
 		# run animation error
