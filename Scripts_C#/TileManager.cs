@@ -22,13 +22,10 @@ public partial class TileManager : Node2D
 	{
 	}
 
-	public void Update()
+	public Vector2 Update(Vector2 dir)
 	{
 		Node2D Player = (Node2D)GetNode("Player");
 		Vector2 position = Player.Position / tileSize;
-		//foreach(Node tile in Scene.get_children())
-		{
-			// Activer la tile
-		}
+		
 	}
 }
