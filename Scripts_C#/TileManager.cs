@@ -6,7 +6,7 @@ public partial class TileManager : Node2D
 	public int screenWidth;
 	public int screenHeight;
 	public Camera2D cam;
-
+	
 	public int levelWidth;
 	public int levelHeight;
 
@@ -30,8 +30,8 @@ public partial class TileManager : Node2D
 
 	public void Update()
 	{
-		//var Player = get_node("Player");
-		//Vector2 position = Player.position / tileSize;
+		Node2D Player = (Node2D)GetNode("Player");
+		Vector2 position = Player.Position / tileSize;
 		//foreach(Node tile in Scene.get_children())
 		{
 			// Activer la tile
