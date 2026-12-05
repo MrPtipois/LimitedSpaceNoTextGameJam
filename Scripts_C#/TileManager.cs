@@ -21,6 +21,11 @@ public partial class TileManager : Node
 	[Export]
 	public TileMapLayer tileMapLayer;
 	public const int maxDist = 1;
+	/*private enum lvlTileType = {
+		1 : "activated",
+		2 : "wire",
+		4 : "button",
+	};*/
 	public override void _Ready()
 	{
 		
@@ -36,8 +41,16 @@ public partial class TileManager : Node
 			dy > maxDist + 1 ? -tileSize : dy < -maxDist ? tileSize : 0
 		);
 		Camera.Position += move;
-		var data = tileMapLayer.GetTileMapDataAsArray();
-		GD.Print(data[(int)(Player.Position.X + Player.Position.Y * screenWidth)]);
+		Vector2I tilePos = (Vector2I)(tileMapLayer.ToLocal(PlayerPosition));
+		var data = tileMapLayer.GetCellTileData(tilePos);
+		if (data != null)
+		{
+			GD.Print(data.GetCustomData("lvl_tile_type"));	
+			if (data.GetCustomData("lvl_tile_type") == 4)
+			{
+				//Activate()
+			}
+		}
 		return dir * tileSize;
 	}
 }
