@@ -35,7 +35,7 @@ func manage_move(delta:float) -> void:
 	else :
 		# run animation move
 		
-		position = position + (direction * Vector2(16,16))
+		position = position + correction_pos
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:

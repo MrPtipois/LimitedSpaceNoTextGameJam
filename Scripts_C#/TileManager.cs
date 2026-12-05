@@ -20,14 +20,21 @@ public partial class TileManager : Node
 	public Node2D Camera;
 	[Export]
 	public TileMapLayer tileMapLayer;
-	
+	public const int maxDist = 1;
 	public override void _Ready()
 	{
 		
 	}
 	public Vector2 Update(Vector2 dir)
 	{
-		Vector2 position = Player.Position / tileSize;
+		Vector2 PlayerPosition = Player.Position / tileSize + dir;
+		Vector2 CameraPosition = Camera.Position / tileSize;
+		var dx = CameraPosition.X - PlayerPosition.X;
+		var dy = CameraPosition.Y - PlayerPosition.Y;
+		Camera.Position += new Vector2(
+			dx > maxDist ? -tileSize : dx < -maxDist ? tileSize : 0,
+			dy > maxDist ? -tileSize : dy < -maxDist ? tileSize : 0
+		);
 		var data = tileMapLayer.GetTileMapDataAsArray();
 		return dir * tileSize;
 	}
