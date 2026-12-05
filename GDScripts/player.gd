@@ -1,5 +1,6 @@
 extends Node2D
-@export var sprite_2d: Sprite2D
+@export var animated_sprite_2d: AnimatedSprite2D
+
 @onready var tile_manager = %TileManager
 
 # Called when the node enters the scene tree for the first time.
@@ -11,10 +12,10 @@ func manage_move(delta:float) -> void:
 	var y = 0
 	var x = 0
 	if Input.is_action_just_pressed("Player_Up"):
-		sprite_2d.flip_v = false
+		animated_sprite_2d.flip_v = false
 		y = -1
 	if Input.is_action_just_pressed("Player_Down"):
-		sprite_2d.flip_v = true
+		animated_sprite_2d.flip_v = true
 		y = 1
 	if Input.is_action_just_pressed("Player_Left"):
 		x = -1
