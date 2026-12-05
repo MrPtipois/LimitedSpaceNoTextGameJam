@@ -5,15 +5,21 @@ public partial class TileManager : Node2D
 {
 	public int screenWidth;
 	public int screenHeight;
-	public Camera2D cam;
 	
 	public int levelWidth;
 	public int levelHeight;
 
 	public int currentLevel;
-	private Godot.Collections.Array tiles;
-
+	
 	private const int tileSize = 16;
+	
+	[Export]
+	public Node2D Player;
+	[Export]
+	public Node2D Camera;
+	[Export]
+	public TileMapLayer tileMapLayer;
+	
 	public override void _Ready()
 	{
 		NextLevel();
@@ -24,8 +30,8 @@ public partial class TileManager : Node2D
 
 	public Vector2 Update(Vector2 dir)
 	{
-		Node2D Player = (Node2D)GetNode("Player");
 		Vector2 position = Player.Position / tileSize;
-		
+		var data = tileMapLayer.GetTileMapDataAsArray();
+		return dir * tileSize;
 	}
 }
