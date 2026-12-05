@@ -37,6 +37,7 @@ public partial class TileManager : Node
 		);
 		Camera.Position += move;
 		var data = tileMapLayer.GetTileMapDataAsArray();
+		GD.Print(data[(int)(Player.Position.X + Player.Position.Y * screenWidth)]);
 		return dir * tileSize;
 	}
 }
