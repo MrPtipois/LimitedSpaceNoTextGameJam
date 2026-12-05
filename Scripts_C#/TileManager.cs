@@ -5,20 +5,29 @@ public partial class TileManager : Node
 {
 	public int screenWidth;
 	public int screenHeight;
-	public Camera2D cam;
-
+	
 	public int levelWidth;
 	public int levelHeight;
 
+	public int currentLevel;
+	
 	private const int tileSize = 16;
+	
+	[Export]
+	public Node2D Player;
+	[Export]
+	public Node2D Camera;
+	[Export]
+	public TileMapLayer tileMapLayer;
+	
 	public override void _Ready()
 	{
 		
 	}
 	public Vector2 Update(Vector2 dir)
 	{
-		Node2D Player = (Node2D)GetNode("Player");
 		Vector2 position = Player.Position / tileSize;
-		return dir;
+		var data = tileMapLayer.GetTileMapDataAsArray();
+		return dir * tileSize;
 	}
 }
