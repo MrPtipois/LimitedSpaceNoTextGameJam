@@ -11,10 +11,6 @@ public partial class TileManager : Node2D
 	public int levelHeight;
 
 	public int currentLevel;
-	private Node Scene; 
-	private Godot.Collections.Array<string> levels = [
-		//les différentes scenes de niveaux 	
-	];
 	private Godot.Collections.Array tiles;
 
 	private const int tileSize = 16;
@@ -24,8 +20,6 @@ public partial class TileManager : Node2D
 	}
 	public void NextLevel()
 	{
-		Scene = GD.Load<Node>(levels[currentLevel]);
-		currentLevel++;
 	}
 
 	public void Update()
