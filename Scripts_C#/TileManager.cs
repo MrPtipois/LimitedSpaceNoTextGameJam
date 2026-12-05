@@ -46,7 +46,7 @@ public partial class TileManager : Node
 		if (data != null)
 		{
 			GD.Print(data.GetCustomData("lvl_tile_type"));	
-			if (data.GetCustomData("lvl_tile_type") == 4)
+			//if (data.GetCustomData("lvl_tile_type") == 4)
 			{
 				//Activate()
 			}
