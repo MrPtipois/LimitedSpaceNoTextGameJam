@@ -46,11 +46,25 @@ public partial class TileManager : Node
 		if (data != null)
 		{
 			GD.Print(data.GetCustomData("lvl_tile_type"));	
-			if (data.GetCustomData("lvl_tile_type") == 4)
+			if (data.GetCustomData("lvl_tile_type").AsInt32() == 4)
 			{
-				//Activate()
+				Activate_Wire(tilePos + new Vector2I(1, 0));
 			}
 		}
 		return dir * tileSize;
+	}
+	public void Activate_Wire(Vector2I pos)
+	{
+		GD.Print("Activating wires");
+		var data = tileMapLayer.GetCellTileData(pos);
+		if (data != null)
+		{
+			var ID = data.GetCustomData("lvl_tile_type");
+			if(ID.AsInt32() == 2)
+			{
+				tileMapLayer.SetCell(pos, 0, new Vector2I(1, 1));
+				Activate_Wire(pos + new Vector2I(1, 0));
+			}
+		}		
 	}
 }
