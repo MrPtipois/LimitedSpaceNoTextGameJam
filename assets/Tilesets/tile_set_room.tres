@@ -1,11 +1,17 @@
 [gd_resource type="TileSet" format=3 uid="uid://c7ydq0u2pxk45"]
 
-[ext_resource type="Texture2D" uid="uid://b05i8fuxrs27c" path="res://cornerPlaceHolder.png" id="1_mn8vq"]
+[ext_resource type="Texture2D" uid="uid://bpqy4byn8qiyw" path="res://assets/Tilesets/cornerPlaceHolder.png" id="1_mn8vq"]
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_lsht4"]
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_g8t4u"]
 texture = ExtResource("1_mn8vq")
 0:0/0 = 0
 1:0/0 = 0
+2:0/0 = 0
+2:0/0/custom_data_0 = 1
+3:0/0 = 0
+3:0/0/custom_data_0 = 2
 
 [resource]
-sources/1 = SubResource("TileSetAtlasSource_lsht4")
+custom_data_layer_0/name = "room_tile_type"
+custom_data_layer_0/type = 2
+sources/0 = SubResource("TileSetAtlasSource_g8t4u")
