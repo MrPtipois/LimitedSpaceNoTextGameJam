@@ -31,10 +31,12 @@ public partial class TileManager : Node
 		Vector2 CameraPosition = Camera.Position / tileSize;
 		var dx = CameraPosition.X - PlayerPosition.X;
 		var dy = CameraPosition.Y - PlayerPosition.Y;
-		Camera.Position += new Vector2(
+		Vector2 move = new Vector2(
 			dx > maxDist ? -tileSize : dx < -maxDist ? tileSize : 0,
 			dy > maxDist ? -tileSize : dy < -maxDist ? tileSize : 0
 		);
+		Camera.Position += move;
+		GD.Print(move);
 		var data = tileMapLayer.GetTileMapDataAsArray();
 		return dir * tileSize;
 	}
