@@ -1,6 +1,7 @@
 using Godot;
 using System;
 using System.Collections;
+
 public partial class TileManager : Node
 {
 	public int screenWidth;

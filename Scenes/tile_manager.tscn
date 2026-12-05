@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://ciimissw1cxtq"]
+
+[ext_resource type="Script" uid="uid://b0325b4kci8w" path="res://Scripts_C#/TileManager.cs" id="1_lb2j6"]
+
+[node name="TileManager" type="Node" unique_id=213873465]
+script = ExtResource("1_lb2j6")
