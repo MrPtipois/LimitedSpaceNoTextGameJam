@@ -1,3 +1,10 @@
 [gd_scene format=3 uid="uid://1gwthghhmc8l"]
 
+[ext_resource type="Script" uid="uid://b0325b4kci8w" path="res://Scripts_C#/TileManager.cs" id="1_3mqji"]
+
 [node name="Node2D" type="Node2D" unique_id=1591581504]
+script = ExtResource("1_3mqji")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=303345673]
+
+[node name="Player" type="Node2D" parent="." unique_id=841740388]
