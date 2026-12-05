@@ -3,7 +3,6 @@ using System;
 using System.Collections;
 public partial class TileManager : Node2D
 {
-	private Node Player;
 	public int screenWidth;
 	public int screenHeight;
 	public Camera2D cam;
@@ -18,11 +17,9 @@ public partial class TileManager : Node2D
 	];
 	private Godot.Collections.Array tiles;
 
-	private const int playerID = 0;
 	private const int tileSize = 16;
 	public override void _Ready()
 	{
-		Player = GetTree().get_children(playerID);
 		NextLevel();
 	}
 	public void NextLevel()
@@ -33,8 +30,9 @@ public partial class TileManager : Node2D
 
 	public void Update()
 	{
-		Vector2 position = Player.position / tileSize;
-		foreach(Node tile in Scene.get_children())
+		//var Player = get_node("Player");
+		//Vector2 position = Player.position / tileSize;
+		//foreach(Node tile in Scene.get_children())
 		{
 			// Activer la tile
 		}
