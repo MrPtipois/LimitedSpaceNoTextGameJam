@@ -1,6 +1,7 @@
 [gd_scene format=4 uid="uid://1gwthghhmc8l"]
 
 [ext_resource type="PackedScene" uid="uid://ciimissw1cxtq" path="res://Scenes/tile_manager.tscn" id="1_rpqi1"]
+[ext_resource type="Texture2D" uid="uid://dw7s5ci53ok2s" path="res://assets/fog.png" id="2_uxrcv"]
 [ext_resource type="Texture2D" uid="uid://be47jiltre6se" path="res://assets/Tilesets/tilemap.png" id="3_rpqi1"]
 [ext_resource type="PackedScene" uid="uid://dt8fbhthxtx7i" path="res://Scenes/player.tscn" id="3_uxrcv"]
 [ext_resource type="TileSet" uid="uid://d1fesvjui8r4a" path="res://assets/Tilesets/tile_set_niveau.tres" id="4_uxrcv"]
@@ -21,12 +22,19 @@ sources/0 = SubResource("TileSetAtlasSource_uxrcv")
 
 [node name="MainScene" type="Node2D" unique_id=1591581504]
 
-[node name="TileManager" parent="." unique_id=213873465 instance=ExtResource("1_rpqi1")]
+[node name="TileManager" parent="." unique_id=213873465 node_paths=PackedStringArray("Player", "Camera", "tileMapLayer") instance=ExtResource("1_rpqi1")]
 unique_name_in_owner = true
+Player = NodePath("../Player")
+Camera = NodePath("../Camera2D")
+tileMapLayer = NodePath("../TileMapLayer_niveau")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=303345673]
 position = Vector2(8, -7)
 zoom = Vector2(8, 8)
+
+[node name="Fog" type="Sprite2D" parent="Camera2D" unique_id=1236125355]
+z_index = 10
+texture = ExtResource("2_uxrcv")
 
 [node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=2021063635]
 tile_map_data = PackedByteArray("AAD+//7/AAAAAAAAAAD+////AAAAAAAAAAD+/wAAAAAAAAAAAAD+/wEAAAAAAAAAAAD+/wIAAAAAAAAAAAD//wIAAAAAAAAAAAD//wMAAAAAAAAAAAAAAAMAAAAAAAAAAAAAAAIAAAAAAAAAAAABAAIAAAAAAAAAAAACAAEAAAAAAAAAAAACAAAAAAAAAAAAAAACAP//AAAAAAAAAAABAP//AAAAAAAAAAABAP7/AAAAAAAAAAABAP3/AAAAAAAAAAABAPz/AAAAAAAAAAACAPz/AAAAAAAAAAACAP3/AAAAAAAAAAACAP7/AAAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD//wAAAAAAAAAAAAD/////AAAAAAAAAAD//wEAAAAAAAAAAAAAAAEAAAAAAAAAAAACAAIAAAAAAAAAAAADAAIAAAAAAAAAAAAEAAIAAAAAAAAAAAAEAAEAAAAAAAAAAAA=")
