@@ -9,6 +9,5 @@ animated_sprite_2d = NodePath("AnimatedSprite2D")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1867947456]
 sprite_frames = ExtResource("1_widt7")
-animation = &"mouvement"
-autoplay = "mouvement"
-frame_progress = 0.47972524
+animation = &"fixe"
+autoplay = "fixe"
