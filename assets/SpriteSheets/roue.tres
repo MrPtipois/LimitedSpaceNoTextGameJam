@@ -2,6 +2,10 @@
 
 [ext_resource type="Texture2D" uid="uid://be47jiltre6se" path="res://assets/Tilesets/tilemap.png" id="1_pixov"]
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_pixov"]
+atlas = ExtResource("1_pixov")
+region = Rect2(32, 32, 32, 32)
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_6x5b1"]
 atlas = ExtResource("1_pixov")
 region = Rect2(32, 32, 32, 32)
@@ -10,16 +14,38 @@ region = Rect2(32, 32, 32, 32)
 atlas = ExtResource("1_pixov")
 region = Rect2(32, 64, 32, 32)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_w53ga"]
+atlas = ExtResource("1_pixov")
+region = Rect2(0, 96, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vxmmn"]
+atlas = ExtResource("1_pixov")
+region = Rect2(32, 96, 32, 32)
+
 [resource]
 animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pixov")
+}],
+"loop": 1,
+"name": &"fixe",
+"speed": 5.0
+}, {
 "frames": [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_6x5b1")
 }, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_q686m")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_w53ga")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vxmmn")
 }],
 "loop": 1,
-"name": &"default",
+"name": &"mouvement",
 "speed": 5.0
 }]
