@@ -7,28 +7,28 @@ public partial class TileManager : Node
 	public Godot.Collections.Array<Vector2> startPos = 
 	[
 		new Vector2(72, 440),
-		new Vector2(264, 456),
+		new Vector2(310, 456),
 		new Vector2(120, 72),
 		new Vector2(424, 120)
 	];
 	public Godot.Collections.Array<Vector2I> GeneratorsPos = 
 	[
 		new Vector2I(2, 27),
-		new Vector2I(13, 27),
+		new Vector2I(16, 27),
 		new Vector2I(3, 3),
 		new Vector2I(25, 6)
 	];
 	public Godot.Collections.Array<Vector2I> GearsPos = 
 	[
 		new Vector2I(6, 31),
-		new Vector2I(21, 35),
+		new Vector2I(24, 35),
 		new Vector2I(18, 18),
 		new Vector2I(32, 8)
 	];
 	public Godot.Collections.Array<Vector2I> DoorsPos = 
 	[
 		new Vector2I(6, 27),
-		new Vector2I(17, 31),
+		new Vector2I(20, 31),
 		new Vector2I(18, 4),
 		new Vector2I(25, 12)
 	];
@@ -58,7 +58,7 @@ public partial class TileManager : Node
 	public bool isEnergyButtonsPressed = true;
 	public bool isGearActivated = false;
 	
-	public int level = 3;
+	public int level = 0;
 	
 	public Godot.Collections.Array enabledWires = [];
 	private const int tileSize = 16;
