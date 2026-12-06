@@ -13,6 +13,7 @@ public partial class TileManager : Node
 
 	public int currentLevel;
 	
+	public Godot.Collections.Array enabledWires = [];
 	private const int tileSize = 16;
 	
 	[Export]
@@ -82,29 +83,40 @@ public partial class TileManager : Node
 			//GD.Print("lvl_tile_type: ", data.GetCustomData("lvl_tile_type").AsInt32());
 			if (data.GetCustomData("lvl_tile_type").AsInt32() == 4)
 			{
-				//Activate_Wire();
+				Activate_Wire();
 			} 
 		}
 	}
 	public void Activate_Wire()
 	{
+		Desactivate_Wires();
 		Activate_Wire_rec(generatorPos);
+	}
+	public void Desactivate_Wires()
+	{
+		foreach(Vector2I pos in enabledWires)
+		{
+			tileMapLayer.SetCell(pos, 0, tileMapLayer.GetCellAtlasCoords(pos) + new Vector2I(0, -1), tileMapLayer.GetCellAlternativeTile(pos));
+		}
 	}
 	public void Activate_Wire_rec(Vector2I pos)
 	{
-		//GD.Print("Activating wires");
 		var data = tileMapLayer.GetCellTileData(pos);
 		if (data != null)
 		{
 			var ID = data.GetCustomData("lvl_tile_type");
-			if(ID.AsInt32() == 2)
+			if (ID.AsInt32() == 2)
 			{
-				GD.Print(data.GetCustomData("Entry1").AsVector2I());
-				Activate_Wire_rec(pos + data.GetCustomData("Entry1").AsVector2I());
-				Activate_Wire_rec(pos + data.GetCustomData("Entry2").AsVector2I());
-				tileMapLayer.SetCell(pos, 0, new Vector2I(1, 1), tileMapLayer.GetCellAlternativeTile(pos));
+				enabledWires +=  [pos];
+				Vector2I entry1 = data.GetCustomData("Entry1").AsVector2I();
+				Vector2I entry2 = data.GetCustomData("Entry2").AsVector2I();
+
+				tileMapLayer.SetCell(pos, 0, tileMapLayer.GetCellAtlasCoords(pos) + new Vector2I(0, 1), tileMapLayer.GetCellAlternativeTile(pos));
+
+				if (entry1 != Vector2I.Zero) Activate_Wire_rec(pos + entry1);
+				if (entry2 != Vector2I.Zero) Activate_Wire_rec(pos + entry2);
 			}
-		}		
+		}
 	}
 	
 	public void TileInfo(Vector2I pos)
