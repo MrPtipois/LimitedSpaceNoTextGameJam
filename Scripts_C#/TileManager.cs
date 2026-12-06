@@ -118,7 +118,7 @@ public partial class TileManager : Node
 		var data = tileMapLayer.GetCellTileData(centralRotateTilePos);
 		if (data != null)
 		{
-			if ((data.GetCustomData("lvl_tile_type").AsInt32() & LTT_Wire) != 0)
+			if ((data.GetCustomData("lvl_tile_type").AsInt32() & LTT_Wire) != 0 && !isDoorOpen)
 			{
 				RotateTile(centralRotateTilePos, true);
 			} 
