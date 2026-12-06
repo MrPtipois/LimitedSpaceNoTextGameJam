@@ -38,6 +38,12 @@ public partial class TileManager : Node
 	Godot.Collections.Array<Node2D> Gears;
 	[Export]
 	public AudioStreamPlayer2D cables;
+	[Export]
+	public AudioStreamPlayer2D salle_pousse;
+	[Export]
+	public AudioStreamPlayer2D gearSound;
+	[Export]
+	public AudioStreamPlayer2D buttonSound;
 	public Vector2I generatorPos;
 	public Vector2I GearPos;
 	public Vector2I DoorPos;
@@ -66,6 +72,7 @@ public partial class TileManager : Node
 	}
 	public void NextLevel()
 	{
+		gearSound.Stop();
 		Player.Position = startPos[level];
 		Camera.Position = startPos[level];
 		isDoorOpen = false;
@@ -114,6 +121,7 @@ public partial class TileManager : Node
 			// room action
 			if(move.X != 0 || move.Y != 0)
 			{
+				salle_pousse.Play();
 				Vector2 roomPosition = Camera.Position / tileSize;
 				ManageRoomTile(roomPosition);
 			}
@@ -152,6 +160,7 @@ public partial class TileManager : Node
 				//GD.Print("lvl_tile_type: ", data.GetCustomData("lvl_tile_type").AsInt32());
 				if (data.GetCustomData("lvl_tile_type").AsInt32() == 4)
 				{
+					buttonSound.Play();
 					tileMapLayer.SetCell(playerTilePos, 0, new Vector2I(5, 1));
 					ButtonCount--;
 					if (ButtonCount == 0)
@@ -207,6 +216,7 @@ public partial class TileManager : Node
 		if(!isEnergyButtonsPressed)
 			return;
 		isGearActivated = false;
+		gearSound.Stop();
 		Gear.Call("enable_gear", isGearActivated);
 		Desactivate_Wires();
 		Activate_Wire_rec(generatorPos + new Vector2I(0, 1), generatorPos);
@@ -250,6 +260,7 @@ public partial class TileManager : Node
 				if ((pos + entry1 == GearPos || pos + entry2 == GearPos))
 				{
 					isGearActivated = true;
+					gearSound.Play();
 					Gear.Call("enable_gear", isGearActivated);
 					if (ButtonCount == 0)
 					{	
