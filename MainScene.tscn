@@ -41,7 +41,6 @@ tile_map_data = PackedByteArray("AAACAAMAAAABAAAAAAACAAIAAAABAAMAAAACAAEAAAABAAI
 tile_set = ExtResource("4_uxrcv")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=303345673]
-visible = false
 position = Vector2(8, -7)
 zoom = Vector2(5, 5)
 

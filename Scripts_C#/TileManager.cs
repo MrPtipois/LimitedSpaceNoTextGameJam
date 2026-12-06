@@ -54,7 +54,8 @@ public partial class TileManager : Node
 		// room action
 		if(move.X != 0 || move.Y != 0)
 		{
-			ManageRoomTile(CameraPosition);
+			Vector2 roomPosition = Camera.Position / tileSize;
+			ManageRoomTile(roomPosition);
 		}
 		
 		return dir * tileSize;
