@@ -9,28 +9,28 @@ public partial class TileManager : Node
 		new Vector2(72, 440),
 		new Vector2(310, 456),
 		new Vector2(120, 72),
-		new Vector2(424, 120)
+		new Vector2(490, 120)
 	];
 	public Godot.Collections.Array<Vector2I> GeneratorsPos = 
 	[
 		new Vector2I(2, 27),
 		new Vector2I(16, 27),
 		new Vector2I(3, 3),
-		new Vector2I(25, 6)
+		new Vector2I(29, 6)
 	];
 	public Godot.Collections.Array<Vector2I> GearsPos = 
 	[
 		new Vector2I(6, 31),
 		new Vector2I(24, 35),
 		new Vector2I(18, 18),
-		new Vector2I(32, 8)
+		new Vector2I(36, 8)
 	];
 	public Godot.Collections.Array<Vector2I> DoorsPos = 
 	[
 		new Vector2I(6, 27),
 		new Vector2I(20, 31),
 		new Vector2I(18, 4),
-		new Vector2I(25, 12)
+		new Vector2I(29, 12)
 	];
 	public Godot.Collections.Array<int> ButtonsCount =
 	[
