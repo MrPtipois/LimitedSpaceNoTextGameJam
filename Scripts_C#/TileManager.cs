@@ -33,11 +33,14 @@ public partial class TileManager : Node
 		1,
 		2,
 		3
-	] ;
+	];
+	[Export]
+	Godot.Collections.Array<Node2D> Gears;
 
 	public Vector2I generatorPos;
 	public Vector2I GearPos;
 	public Vector2I DoorPos;
+	public Node2D Gear;
 	public int ButtonCount;
 	public bool isDoorOpen = false;
 	public bool isEnergyButtonsPressed = true;
@@ -64,10 +67,12 @@ public partial class TileManager : Node
 	{
 		Player.Position = startPos[level];
 		Camera.Position = startPos[level];
+		isDoorOpen = false;
 		isGearActivated = false;
 		generatorPos = GeneratorsPos[level];
 		GearPos = GearsPos[level];
 		DoorPos = DoorsPos[level];
+		Gear = Gears[level];
 		ButtonCount = ButtonsCount[level];
 		Activate_Wire();
 		level++;
@@ -160,6 +165,8 @@ public partial class TileManager : Node
 	{
 		if(!isEnergyButtonsPressed)
 			return;
+		isGearActivated = false;
+		Gear.Call("enable_gear", isGearActivated);
 		Desactivate_Wires();
 		Activate_Wire_rec(generatorPos + new Vector2I(0, 1), generatorPos);
 	}
@@ -191,10 +198,15 @@ public partial class TileManager : Node
 					if (entry1 != Vector2I.Zero) Activate_Wire_rec(pos + entry1, pos);
 					if (entry2 != Vector2I.Zero) Activate_Wire_rec(pos + entry2, pos);
 				}
-				if ((pos + entry1 == GearPos || pos + entry2 == GearPos) && ButtonCount == 0)
+				if ((pos + entry1 == GearPos || pos + entry2 == GearPos))
 				{
-					isDoorOpen = true;
-					tileMapLayer.SetCell(DoorPos, 0, new Vector2I(4, 5));
+					isGearActivated = true;
+					Gear.Call("enable_gear", isGearActivated);
+					if (ButtonCount == 0)
+					{	
+						isDoorOpen = true;
+						tileMapLayer.SetCell(DoorPos, 0, new Vector2I(4, 5));
+					}
 				}
 			}
 		}

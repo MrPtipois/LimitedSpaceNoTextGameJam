@@ -1,9 +1,14 @@
 [gd_scene format=3 uid="uid://psw0745f2hna"]
 
+[ext_resource type="Script" uid="uid://csuqxiggwhvi2" path="res://Scenes/roue.gd" id="1_vb1pb"]
 [ext_resource type="SpriteFrames" uid="uid://csaq6u214tqxe" path="res://assets/SpriteSheets/roue.tres" id="1_widt7"]
 
-[node name="Roue" type="Node2D" unique_id=1879099779]
+[node name="Roue" type="Node2D" unique_id=1879099779 node_paths=PackedStringArray("animated_sprite_2d")]
+script = ExtResource("1_vb1pb")
+animated_sprite_2d = NodePath("AnimatedSprite2D")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1867947456]
 sprite_frames = ExtResource("1_widt7")
-autoplay = "default"
+animation = &"mouvement"
+autoplay = "mouvement"
+frame_progress = 0.47972524
