@@ -7,6 +7,7 @@ public partial class TileManager : Node
 	public int screenWidth;
 	public int screenHeight;
 	
+	public Vector2I generatorPos = new Vector2I(2, 3);
 	public int levelWidth;
 	public int levelHeight;
 
@@ -80,15 +81,15 @@ public partial class TileManager : Node
 			//GD.Print("lvl_tile_type: ", data.GetCustomData("lvl_tile_type").AsInt32());
 			if (data.GetCustomData("lvl_tile_type").AsInt32() == 4)
 			{
-				Activate_Wire(playerTilePos + new Vector2I(1, 0));
-				Activate_Wire(playerTilePos + new Vector2I(-1, 0));
-				Activate_Wire(playerTilePos + new Vector2I(0, 1));
-				Activate_Wire(playerTilePos + new Vector2I(0, -1));
+				//Activate_Wire();
 			} 
 		}
 	}
-
-	public void Activate_Wire(Vector2I pos)
+	public void Activate_Wire()
+	{
+		Activate_Wire_rec(generatorPos);
+	}
+	public void Activate_Wire_rec(Vector2I pos)
 	{
 		//GD.Print("Activating wires");
 		var data = tileMapLayer.GetCellTileData(pos);
@@ -97,9 +98,10 @@ public partial class TileManager : Node
 			var ID = data.GetCustomData("lvl_tile_type");
 			if(ID.AsInt32() == 2)
 			{
+				GD.Print(data.GetCustomData("Entry1").AsVector2I());
+				Activate_Wire_rec(pos + data.GetCustomData("Entry1").AsVector2I());
+				Activate_Wire_rec(pos + data.GetCustomData("Entry2").AsVector2I());
 				tileMapLayer.SetCell(pos, 0, new Vector2I(1, 1), tileMapLayer.GetCellAlternativeTile(pos));
-				Activate_Wire(pos + data.GetCustomData("Entry1").AsVector2I());
-				Activate_Wire(pos + data.GetCustomData("Entry2").AsVector2I());
 			}
 		}		
 	}
