@@ -114,7 +114,7 @@ public partial class TileManager : Node
 				if (pos + entry1 == entry || pos + entry2 == entry)
 				{
 					tileMapLayer.SetCell(pos, 0, tileMapLayer.GetCellAtlasCoords(pos) + new Vector2I(0, 1), tileMapLayer.GetCellAlternativeTile(pos));
-
+					enabledWires += [pos];
 					if (entry1 != Vector2I.Zero) Activate_Wire_rec(pos + entry1, pos);
 					if (entry2 != Vector2I.Zero) Activate_Wire_rec(pos + entry2, pos);
 				}
