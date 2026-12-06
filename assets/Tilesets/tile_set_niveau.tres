@@ -130,8 +130,11 @@ texture = ExtResource("1_icnnk")
 7:0/3/transpose = true
 7:2/0 = 0
 7:2/0/custom_data_0 = 7
-7:1/0 = 0
 7:3/0 = 0
+6:1/animation_columns = 2
+6:1/animation_frame_0/duration = 1.0
+6:1/animation_frame_1/duration = 1.0
+6:1/0 = 0
 
 [resource]
 custom_data_layer_0/name = "lvl_tile_type"
