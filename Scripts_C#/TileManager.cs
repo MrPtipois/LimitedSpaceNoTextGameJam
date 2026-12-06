@@ -76,6 +76,9 @@ public partial class TileManager : Node
 			if (data.GetCustomData("lvl_tile_type").AsInt32() == 4)
 			{
 				Activate_Wire(playerTilePos + new Vector2I(1, 0));
+				Activate_Wire(playerTilePos + new Vector2I(-1, 0));
+				Activate_Wire(playerTilePos + new Vector2I(0, 1));
+				Activate_Wire(playerTilePos + new Vector2I(0, -1));
 			} 
 		}
 	}
@@ -89,8 +92,9 @@ public partial class TileManager : Node
 			var ID = data.GetCustomData("lvl_tile_type");
 			if(ID.AsInt32() == 2)
 			{
-				tileMapLayer.SetCell(pos, 0, new Vector2I(1, 1));
-				Activate_Wire(pos + new Vector2I(1, 0));
+				tileMapLayer.SetCell(pos, 0, new Vector2I(1, 1), tileMapLayer.GetCellAlternativeTile(pos));
+				Activate_Wire(pos + data.GetCustomData("Entry1").AsVector2I());
+				Activate_Wire(pos + data.GetCustomData("Entry2").AsVector2I());
 			}
 		}		
 	}
