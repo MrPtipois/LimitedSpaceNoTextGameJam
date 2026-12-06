@@ -10,7 +10,8 @@ public partial class TileManager : Node
 	public Vector2I generatorPos = new Vector2I(2, 3);
 	public int levelWidth;
 	public int levelHeight;
-
+	public bool isEnergyButtonsPressed = true;
+	public bool isGearActivated = false;
 	public int currentLevel;
 	
 	public Godot.Collections.Array enabledWires = [];
@@ -83,15 +84,22 @@ public partial class TileManager : Node
 			//GD.Print("lvl_tile_type: ", data.GetCustomData("lvl_tile_type").AsInt32());
 			if (data.GetCustomData("lvl_tile_type").AsInt32() == 4)
 			{
-				Activate_Wire();
+				if(!isGearActivated)
+					return;
+				
+				isEnergyButtonsPressed = true;
 			} 
 		}
 	}
+	
 	public void Activate_Wire()
 	{
+		if(!isEnergyButtonsPressed)
+			return;
 		Desactivate_Wires();
 		Activate_Wire_rec(generatorPos + new Vector2I(0, 1), generatorPos);
 	}
+	
 	public void Desactivate_Wires()
 	{
 		foreach(Vector2I pos in enabledWires)
@@ -100,6 +108,7 @@ public partial class TileManager : Node
 		}
 		enabledWires = [];
 	}
+	
 	public void Activate_Wire_rec(Vector2I pos, Vector2I entry)
 	{
 		var data = tileMapLayer.GetCellTileData(pos);
@@ -124,13 +133,9 @@ public partial class TileManager : Node
 	
 	public void TileInfo(Vector2I pos)
 	{
-		//GD.Print("pos ", pos);
 		int sourceId = tileMapLayer.GetCellSourceId(pos);
-		//GD.Print("SourceID ", sourceId);
 		Vector2I atlasCoords = tileMapLayer.GetCellAtlasCoords(pos);
-		//GD.Print("atlasCoords ", atlasCoords);
 		int alternative = tileMapLayer.GetCellAlternativeTile(pos);
-		//GD.Print("alternative ", alternative);
 	}
 	
 	public void RotateTile(Vector2I pos, bool isClockWise)
@@ -155,6 +160,6 @@ public partial class TileManager : Node
 		}
 		//GD.Print("alternative after ", alternative);
 		tileMapLayer.SetCell(pos, sourceId, atlasCoords, alternative);
-		
+		Activate_Wire();
 	}
 }
