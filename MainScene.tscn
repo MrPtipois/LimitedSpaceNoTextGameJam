@@ -50,6 +50,7 @@ zoom = Vector2(8, 8)
 position = Vector2(0, -1)
 
 [node name="Fog" type="Sprite2D" parent="Camera2D" unique_id=1236125355]
+visible = false
 z_index = 10
 texture = ExtResource("2_uxrcv")
 
