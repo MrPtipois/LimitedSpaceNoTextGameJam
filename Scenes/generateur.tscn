@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://c4hdve0ngrl8q"]
+
+[ext_resource type="SpriteFrames" uid="uid://diwy4c2mdbdkh" path="res://assets/SpriteSheets/generateur.tres" id="1_ah856"]
+
+[node name="Generateur" type="Node2D" unique_id=1070540391]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1330430203]
+sprite_frames = ExtResource("1_ah856")
+autoplay = "default"
+frame_progress = 0.9310634
