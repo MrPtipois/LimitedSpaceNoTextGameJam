@@ -1,0 +1,25 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://csaq6u214tqxe"]
+
+[ext_resource type="Texture2D" uid="uid://be47jiltre6se" path="res://assets/Tilesets/tilemap.png" id="1_pixov"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6x5b1"]
+atlas = ExtResource("1_pixov")
+region = Rect2(32, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_q686m"]
+atlas = ExtResource("1_pixov")
+region = Rect2(32, 64, 32, 32)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6x5b1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_q686m")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
