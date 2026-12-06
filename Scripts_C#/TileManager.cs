@@ -4,15 +4,40 @@ using System.Collections;
 
 public partial class TileManager : Node
 {
-	public int screenWidth;
-	public int screenHeight;
-	
-	public Vector2I generatorPos = new Vector2I(3, 3);
+	public Godot.Collections.Array<Vector2> startPos = 
+	[
+		new Vector2(72, 440),
+		new Vector2(264, 456),
+		new Vector2(120, 72)
+	];
+	public Godot.Collections.Array<Vector2I> GeneratorsPos = 
+	[
+		new Vector2I(2, 27),
+		new Vector2I(13, 27),
+		new Vector2I(3, 3)
+	];
+	public Godot.Collections.Array<Vector2I> GearsPos = 
+	[
+		new Vector2I(6, 31),
+		new Vector2I(21, 35),
+		new Vector2I(18, 18)
+	];
+	public Godot.Collections.Array<Vector2I> DoorsPos = 
+	[
+		new Vector2I(6, 27),
+		new Vector2I(17, 31),
+		new Vector2I(18, 4)
+	];
 
+	public Vector2I generatorPos;
+	public Vector2I GearPos;
+	public Vector2I DoorPos;
+	
+	public bool isDoorOpen = false;
 	public bool isEnergyButtonsPressed = true;
 	public bool isGearActivated = false;
-
-	public int currentLevel;
+	
+	public int level = 0;
 	
 	public Godot.Collections.Array enabledWires = [];
 	private const int tileSize = 16;
@@ -27,14 +52,25 @@ public partial class TileManager : Node
 
 	public override void _Ready()
 	{
-		
+		NextLevel();
+	}
+	public void NextLevel()
+	{
+		Player.Position = startPos[level];
+		Camera.Position = startPos[level];
+		isGearActivated = false;
+		generatorPos = GeneratorsPos[level];
+		GearPos = GearsPos[level];
+		DoorPos = DoorsPos[level];
+		Activate_Wire();
+		level++;
 	}
 	
 	private const int LTT_Activated = 0x1;
 	private const int LTT_Wire = 0x2;
 	private const int LTT_Button = 0x4;
 	
-	
+
 	public Vector2 Update(Vector2 dir)
 	{
 		//GD.Print("------------------------------");
@@ -85,7 +121,6 @@ public partial class TileManager : Node
 	public bool ManagePlayerPos(Vector2I playerTilePos)
 	{
 		var data = tileMapLayer.GetCellTileData(playerTilePos);
-		GD.Print("playerTilePos ", playerTilePos);
 		if (data != null)
 		{
 			//GD.Print("lvl_tile_type: ", data.GetCustomData("lvl_tile_type").AsInt32());
@@ -96,6 +131,10 @@ public partial class TileManager : Node
 				
 				isEnergyButtonsPressed = true;
 			} 
+			else if (data.GetCustomData("lvl_tile_type").AsInt32() == 6)
+			{
+				NextLevel();
+			}
 			if (data.GetCustomData("collider").AsBool())
 			{
 				return false;
@@ -138,6 +177,11 @@ public partial class TileManager : Node
 					enabledWires += [pos];
 					if (entry1 != Vector2I.Zero) Activate_Wire_rec(pos + entry1, pos);
 					if (entry2 != Vector2I.Zero) Activate_Wire_rec(pos + entry2, pos);
+				}
+				if (pos + entry1 == GearPos || pos + entry2 == GearPos)
+				{
+					isDoorOpen = true;
+					tileMapLayer.SetCell(DoorPos, 0, new Vector2I(4, 5));
 				}
 			}
 		}
