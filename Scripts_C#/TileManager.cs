@@ -7,11 +7,11 @@ public partial class TileManager : Node
 	public int screenWidth;
 	public int screenHeight;
 	
-	public Vector2I generatorPos = new Vector2I(2, 3);
-	public int levelWidth;
-	public int levelHeight;
+	public Vector2I generatorPos = new Vector2I(3, 3);
+
 	public bool isEnergyButtonsPressed = true;
 	public bool isGearActivated = false;
+
 	public int currentLevel;
 	
 	public Godot.Collections.Array enabledWires = [];
@@ -43,21 +43,27 @@ public partial class TileManager : Node
 		
 		var dx = CameraPosition.X - PlayerPosition.X;
 		var dy = CameraPosition.Y - PlayerPosition.Y;
+	
 		Vector2 move = new Vector2(
 			dx > maxDist ? -tileSize : dx < -maxDist ? tileSize : 0,
 			dy > maxDist ? -tileSize : dy < -maxDist ? tileSize : 0
 		);
-		Camera.Position += move;
-		
 		// player actions
 		Vector2I playerTilePos = (Vector2I)(tileMapLayer.ToLocal(PlayerPosition));
-		ManagePlayerPos(playerTilePos);
-		
-		// room action
-		if(move.X != 0 || move.Y != 0)
+		if(ManagePlayerPos(playerTilePos))
 		{
-			Vector2 roomPosition = Camera.Position / tileSize;
-			ManageRoomTile(roomPosition);
+			Camera.Position += move;
+
+			// room action
+			if(move.X != 0 || move.Y != 0)
+			{
+				Vector2 roomPosition = Camera.Position / tileSize;
+				ManageRoomTile(roomPosition);
+			}
+		}
+		else
+		{
+			dir = Vector2.Zero;
 		}
 		
 		return dir * tileSize;
@@ -76,20 +82,26 @@ public partial class TileManager : Node
 		}
 	}
 	
-	public void ManagePlayerPos(Vector2I playerTilePos)
+	public bool ManagePlayerPos(Vector2I playerTilePos)
 	{
 		var data = tileMapLayer.GetCellTileData(playerTilePos);
+		GD.Print("playerTilePos ", playerTilePos);
 		if (data != null)
 		{
 			//GD.Print("lvl_tile_type: ", data.GetCustomData("lvl_tile_type").AsInt32());
 			if (data.GetCustomData("lvl_tile_type").AsInt32() == 4)
 			{
 				if(!isGearActivated)
-					return;
+					return true;
 				
 				isEnergyButtonsPressed = true;
 			} 
+			if (data.GetCustomData("collider").AsBool())
+			{
+				return false;
+			}
 		}
+		return true;
 	}
 	
 	public void Activate_Wire()
