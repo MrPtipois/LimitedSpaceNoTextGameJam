@@ -8,31 +8,36 @@ public partial class TileManager : Node
 	[
 		new Vector2(72, 440),
 		new Vector2(264, 456),
-		new Vector2(120, 72)
+		new Vector2(120, 72),
+		new Vector2(424, 120)
 	];
 	public Godot.Collections.Array<Vector2I> GeneratorsPos = 
 	[
 		new Vector2I(2, 27),
 		new Vector2I(13, 27),
-		new Vector2I(3, 3)
+		new Vector2I(3, 3),
+		new Vector2I(25, 6)
 	];
 	public Godot.Collections.Array<Vector2I> GearsPos = 
 	[
 		new Vector2I(6, 31),
 		new Vector2I(21, 35),
-		new Vector2I(18, 18)
+		new Vector2I(18, 18),
+		new Vector2I(32, 8)
 	];
 	public Godot.Collections.Array<Vector2I> DoorsPos = 
 	[
 		new Vector2I(6, 27),
 		new Vector2I(17, 31),
-		new Vector2I(18, 4)
+		new Vector2I(18, 4),
+		new Vector2I(25, 12)
 	];
 	public Godot.Collections.Array<int> ButtonsCount =
 	[
 		1,
 		2,
-		3
+		3,
+		9
 	];
 	[Export]
 	Godot.Collections.Array<Node2D> Gears;
@@ -53,7 +58,7 @@ public partial class TileManager : Node
 	public bool isEnergyButtonsPressed = true;
 	public bool isGearActivated = false;
 	
-	public int level = 0;
+	public int level = 3;
 	
 	public Godot.Collections.Array enabledWires = [];
 	private const int tileSize = 16;
@@ -174,6 +179,15 @@ public partial class TileManager : Node
 				{
 					NextLevel();
 				}
+				else if (data.GetCustomData("lvl_tile_type").AsInt32() == 7 && ButtonCount == 1 && isGearActivated)
+				{
+					buttonSound.Play();
+					tileMapLayer.SetCell(playerTilePos, 0, new Vector2I(7, 3));
+					ButtonCount--;
+					Activate_Wire();
+					if(isGearActivated)
+						isEnergyButtonsPressed = true;
+				} 
 			}
 		}
 		
