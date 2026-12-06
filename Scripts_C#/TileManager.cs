@@ -90,7 +90,7 @@ public partial class TileManager : Node
 	public void Activate_Wire()
 	{
 		Desactivate_Wires();
-		Activate_Wire_rec(generatorPos);
+		Activate_Wire_rec(generatorPos + new Vector2I(0, 1), generatorPos);
 	}
 	public void Desactivate_Wires()
 	{
@@ -98,8 +98,9 @@ public partial class TileManager : Node
 		{
 			tileMapLayer.SetCell(pos, 0, tileMapLayer.GetCellAtlasCoords(pos) + new Vector2I(0, -1), tileMapLayer.GetCellAlternativeTile(pos));
 		}
+		enabledWires = [];
 	}
-	public void Activate_Wire_rec(Vector2I pos)
+	public void Activate_Wire_rec(Vector2I pos, Vector2I entry)
 	{
 		var data = tileMapLayer.GetCellTileData(pos);
 		if (data != null)
@@ -107,14 +108,16 @@ public partial class TileManager : Node
 			var ID = data.GetCustomData("lvl_tile_type");
 			if (ID.AsInt32() == 2)
 			{
-				enabledWires +=  [pos];
 				Vector2I entry1 = data.GetCustomData("Entry1").AsVector2I();
 				Vector2I entry2 = data.GetCustomData("Entry2").AsVector2I();
 
-				tileMapLayer.SetCell(pos, 0, tileMapLayer.GetCellAtlasCoords(pos) + new Vector2I(0, 1), tileMapLayer.GetCellAlternativeTile(pos));
+				if (pos + entry1 == entry || pos + entry2 == entry)
+				{
+					tileMapLayer.SetCell(pos, 0, tileMapLayer.GetCellAtlasCoords(pos) + new Vector2I(0, 1), tileMapLayer.GetCellAlternativeTile(pos));
 
-				if (entry1 != Vector2I.Zero) Activate_Wire_rec(pos + entry1);
-				if (entry2 != Vector2I.Zero) Activate_Wire_rec(pos + entry2);
+					if (entry1 != Vector2I.Zero) Activate_Wire_rec(pos + entry1, pos);
+					if (entry2 != Vector2I.Zero) Activate_Wire_rec(pos + entry2, pos);
+				}
 			}
 		}
 	}
