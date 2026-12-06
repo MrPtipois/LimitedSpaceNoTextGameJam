@@ -36,7 +36,8 @@ public partial class TileManager : Node
 	];
 	[Export]
 	Godot.Collections.Array<Node2D> Gears;
-
+	[Export]
+	public AudioStreamPlayer2D cables;
 	public Vector2I generatorPos;
 	public Vector2I GearPos;
 	public Vector2I DoorPos;
@@ -212,6 +213,7 @@ public partial class TileManager : Node
 					Gear.Call("enable_gear", isGearActivated);
 					if (ButtonCount == 0)
 					{	
+						cables.Play();
 						isDoorOpen = true;
 						Lock_Wires();
 						tileMapLayer.SetCell(DoorPos, 0, new Vector2I(4, 5));
