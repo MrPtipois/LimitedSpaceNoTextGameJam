@@ -9,4 +9,6 @@ animated_sprite_2d = NodePath("AnimatedSprite2D")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1537974924]
 sprite_frames = ExtResource("2_cvnsp")
-autoplay = "default"
+animation = &"Side"
+autoplay = "Side"
+frame_progress = 0.8614168
