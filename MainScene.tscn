@@ -11,10 +11,8 @@
 
 [node name="MainScene" type="Node2D" unique_id=1591581504]
 
-[node name="TileManager" parent="." unique_id=213873465 node_paths=PackedStringArray("Gears", "cables", "Player", "Camera", "tileMapLayer") instance=ExtResource("1_rpqi1")]
+[node name="TileManager" parent="." unique_id=213873465 node_paths=PackedStringArray("Player", "Camera", "tileMapLayer") instance=ExtResource("1_rpqi1")]
 unique_name_in_owner = true
-Gears = [NodePath("../Roue2"), NodePath("../Roue3"), NodePath("../Roue")]
-cables = NodePath("AudioStreamPlayer2D2")
 Player = NodePath("../Player")
 Camera = NodePath("../Camera2D")
 tileMapLayer = NodePath("../TileMapLayer_niveau")

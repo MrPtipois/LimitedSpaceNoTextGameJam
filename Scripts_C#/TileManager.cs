@@ -86,7 +86,7 @@ public partial class TileManager : Node
 
 	public Vector2 Update(Vector2 dir)
 	{
-		//GD.Print("------------------------------");
+		GD.Print("------------------------------");
 		Vector2 PlayerPosition = Player.Position / tileSize + dir;
 		Vector2 CameraPosition = Camera.Position / tileSize;
 		
@@ -99,7 +99,15 @@ public partial class TileManager : Node
 		);
 		// player actions
 		Vector2I playerTilePos = (Vector2I)(tileMapLayer.ToLocal(PlayerPosition));
-		if(ManagePlayerPos(playerTilePos))
+		GD.Print("PlayerPosition ", PlayerPosition); 
+		GD.Print("playerTilePos ", playerTilePos);
+		GD.Print("Camera.Position ", CameraPosition);
+		Vector2I nextRoomPosCenter = (Vector2I)(tileMapLayer.ToLocal(CameraPosition + (move * 2/tileSize)));
+		Vector2I edgePos = (dir.X == 0 ? new Vector2I(1,0) : new Vector2I(0,1));
+		Vector2I nextRoomPos2 = nextRoomPosCenter + edgePos;
+		Vector2I nextRoomPos3 = nextRoomPosCenter - edgePos;
+		
+		if(ManagePlayerPos(playerTilePos, nextRoomPosCenter, nextRoomPos2, nextRoomPos3))
 		{
 			Camera.Position += move;
 
@@ -131,32 +139,64 @@ public partial class TileManager : Node
 		}
 	}
 	
-	public bool ManagePlayerPos(Vector2I playerTilePos)
+	public bool ManagePlayerPos(Vector2I playerTilePos, Vector2I roomPos1, Vector2I roomPos2 ,Vector2I roomPos3)
 	{
-		var data = tileMapLayer.GetCellTileData(playerTilePos);
-		if (data != null)
 		{
-			//GD.Print("lvl_tile_type: ", data.GetCustomData("lvl_tile_type").AsInt32());
-			if (data.GetCustomData("lvl_tile_type").AsInt32() == 4)
+			var data = tileMapLayer.GetCellTileData(playerTilePos);
+			if (data != null)
 			{
-				tileMapLayer.SetCell(playerTilePos, 0, new Vector2I(5, 1));
-				ButtonCount--;
-				if (ButtonCount == 0)
+				if (data.GetCustomData("collider").AsBool())
 				{
-					Activate_Wire();
+					return false;
 				}
-				if(!isGearActivated)
-					return true;
-				
-				isEnergyButtonsPressed = true;
-			} 
-			else if (data.GetCustomData("lvl_tile_type").AsInt32() == 6)
-			{
-				NextLevel();
+				//GD.Print("lvl_tile_type: ", data.GetCustomData("lvl_tile_type").AsInt32());
+				if (data.GetCustomData("lvl_tile_type").AsInt32() == 4)
+				{
+					tileMapLayer.SetCell(playerTilePos, 0, new Vector2I(5, 1));
+					ButtonCount--;
+					if (ButtonCount == 0)
+					{
+						Activate_Wire();
+					}
+					if(isGearActivated)
+						isEnergyButtonsPressed = true;
+				} 
+				else if (data.GetCustomData("lvl_tile_type").AsInt32() == 6)
+				{
+					NextLevel();
+				}
 			}
-			if (data.GetCustomData("collider").AsBool())
+		}
+		
+		// check collider room
+		{
+			var data = tileMapLayer.GetCellTileData(roomPos1);
+			GD.Print("roomPos1 ", roomPos1);
+			if (data != null )
 			{
-				return false;
+				GD.Print("roomPos1 data ", data.GetCustomData("collider").AsBool());
+				if(data.GetCustomData("collider").AsBool())
+					return false;
+			}
+		}
+		{
+			var data = tileMapLayer.GetCellTileData(roomPos2);
+			GD.Print("roomPos2 ", roomPos2);
+			if (data != null )
+			{
+				GD.Print("roomPos2 data ", data.GetCustomData("collider").AsBool());
+				if(data.GetCustomData("collider").AsBool())
+					return false;
+			}
+		}
+		{
+			var data = tileMapLayer.GetCellTileData(roomPos3);
+			GD.Print("roomPos3 ", roomPos3);
+			if (data != null )
+			{
+				GD.Print("roomPos3 data ", data.GetCustomData("collider").AsBool());
+				if(data.GetCustomData("collider").AsBool())
+					return false;
 			}
 		}
 		return true;

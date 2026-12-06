@@ -14,17 +14,18 @@ func manage_move(delta:float) -> void:
 	if Input.is_action_just_pressed("Player_Up"):
 		animated_sprite_2d.set_animation("Up")
 		y = -1
-	if Input.is_action_just_pressed("Player_Down"):
+	elif Input.is_action_just_pressed("Player_Down"):
 		animated_sprite_2d.set_animation("Down")
 		y = 1
-	if Input.is_action_just_pressed("Player_Left"):
+	elif Input.is_action_just_pressed("Player_Left"):
 		animated_sprite_2d.set_animation("Side")
 		animated_sprite_2d.flip_h = true
 		x = -1
-	if Input.is_action_just_pressed("Player_Right"):
+	elif Input.is_action_just_pressed("Player_Right"):
 		animated_sprite_2d.set_animation("Side")
 		animated_sprite_2d.flip_h = false
 		x = 1
+		
 	if x == 0 and y == 0 : 
 		return
 	
