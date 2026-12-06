@@ -43,7 +43,7 @@ public partial class TileManager : Node
 		var dy = CameraPosition.Y - PlayerPosition.Y;
 		Vector2 move = new Vector2(
 			dx > maxDist ? -tileSize : dx < -maxDist ? tileSize : 0,
-			dy > maxDist + 1 ? -tileSize : dy < -maxDist ? tileSize : 0
+			dy > maxDist ? -tileSize : dy < -maxDist ? tileSize : 0
 		);
 		Camera.Position += move;
 		

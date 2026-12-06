@@ -41,11 +41,11 @@ tile_map_data = PackedByteArray("AAACAAMAAAABAAAAAAACAAIAAAABAAMAAAACAAEAAAABAAI
 tile_set = ExtResource("4_uxrcv")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=303345673]
-position = Vector2(8, -7)
+position = Vector2(120, 72)
 zoom = Vector2(5, 5)
 
 [node name="Room" parent="Camera2D" unique_id=565356782 instance=ExtResource("6_a814b")]
 position = Vector2(0, -1)
 
 [node name="Player" parent="." unique_id=208484436 instance=ExtResource("3_uxrcv")]
-position = Vector2(8, -8)
+position = Vector2(120, 72)
