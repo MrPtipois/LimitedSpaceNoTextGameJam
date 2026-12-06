@@ -131,10 +131,11 @@ public partial class TileManager : Node
 		}
 		if(atlasCoords.X == 2)
 		{
-			if(isClockWise)
+			if(!isClockWise)
 				alternative += 1;
 			else
 				alternative -= 1;
+			alternative += 4;
 			alternative %= 4;
 		}
 		//GD.Print("alternative after ", alternative);
