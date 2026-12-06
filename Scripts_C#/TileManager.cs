@@ -179,6 +179,14 @@ public partial class TileManager : Node
 		}
 		enabledWires = [];
 	}
+	public void Lock_Wires()
+	{
+		foreach(Vector2I pos in enabledWires)
+		{
+			tileMapLayer.SetCell(pos, 0, tileMapLayer.GetCellAtlasCoords(pos) + new Vector2I(5, -1), tileMapLayer.GetCellAlternativeTile(pos));
+		}
+		enabledWires = [];
+	}
 	
 	public void Activate_Wire_rec(Vector2I pos, Vector2I entry)
 	{
@@ -205,6 +213,7 @@ public partial class TileManager : Node
 					if (ButtonCount == 0)
 					{	
 						isDoorOpen = true;
+						Lock_Wires();
 						tileMapLayer.SetCell(DoorPos, 0, new Vector2I(4, 5));
 					}
 				}
