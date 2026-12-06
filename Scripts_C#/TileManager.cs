@@ -27,6 +27,11 @@ public partial class TileManager : Node
 		
 	}
 	
+	private const int LTT_Activated = 0x1;
+	private const int LTT_Wire = 0x2;
+	private const int LTT_Button = 0x4;
+	
+	
 	public Vector2 Update(Vector2 dir)
 	{
 		//GD.Print("------------------------------");
@@ -60,9 +65,9 @@ public partial class TileManager : Node
 		var data = tileMapLayer.GetCellTileData(centralRotateTilePos);
 		if (data != null)
 		{
-			if (data.GetCustomData("lvl_tile_type").AsInt32() == 2)
+			if ((data.GetCustomData("lvl_tile_type").AsInt32() & LTT_Wire) != 0)
 			{
-				RotateTile(centralRotateTilePos , true);
+				RotateTile(centralRotateTilePos, true);
 			} 
 		}
 	}
