@@ -2,6 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://ciimissw1cxtq" path="res://Scenes/tile_manager.tscn" id="1_rpqi1"]
 [ext_resource type="AudioStream" uid="uid://dqtuhsw12xtsi" path="res://assets/Audio/ambiance.mp3" id="2_5crlr"]
+[ext_resource type="Script" uid="uid://lxkn4bgu7dgu" path="res://GDScripts/tile_manager.gd" id="2_yvb8b"]
 [ext_resource type="AudioStream" uid="uid://dwjmrkvka4gv7" path="res://assets/Audio/electric_cables.mp3" id="3_hbc2u"]
 [ext_resource type="PackedScene" uid="uid://dt8fbhthxtx7i" path="res://Scenes/player.tscn" id="3_uxrcv"]
 [ext_resource type="PackedScene" uid="uid://c4hdve0ngrl8q" path="res://Scenes/generateur.tscn" id="4_a814b"]
@@ -14,31 +15,34 @@
 
 [node name="MainScene" type="Node2D" unique_id=1591581504]
 
-[node name="TileManager" parent="." unique_id=213873465 node_paths=PackedStringArray("Gears", "cables", "salle_pousse", "gearSound", "buttonSound", "Player", "Camera", "tileMapLayer") instance=ExtResource("1_rpqi1")]
+[node name="TileManager" parent="." unique_id=213873465 node_paths=PackedStringArray("Gears", "cables", "salle_pousse", "gearSound", "buttonSound", "Player", "tileMapLayer", "Camera", "Room") instance=ExtResource("1_rpqi1")]
 unique_name_in_owner = true
-Gears = [NodePath("../Roue"), NodePath("../Roue2"), NodePath("../Roue3"), NodePath("../Roue4"), NodePath("../Roue4")]
-cables = NodePath("AudioStreamPlayer2D2")
-salle_pousse = NodePath("AudioStreamPlayer2D3")
-gearSound = NodePath("AudioStreamPlayer2D4")
-buttonSound = NodePath("AudioStreamPlayer2D5")
+script = ExtResource("2_yvb8b")
+Gears = [NodePath("../Roue"), NodePath("../Roue2"), NodePath("../Roue3"), NodePath("../Roue4")]
+cables = NodePath("ElectricSnd")
+salle_pousse = NodePath("BlockedRoomSnd")
+gearSound = NodePath("GearSnd")
+buttonSound = NodePath("ButtonSnd")
 Player = NodePath("../Player")
-Camera = NodePath("../Camera2D")
 tileMapLayer = NodePath("../TileMapLayer_niveau")
+Camera = NodePath("../Room/Camera2D")
+Room = NodePath("../Room")
 
-[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="TileManager" unique_id=332339534]
+[node name="Zic" type="AudioStreamPlayer2D" parent="TileManager" unique_id=332339534]
 stream = ExtResource("2_5crlr")
 autoplay = true
+parameters/looping = true
 
-[node name="AudioStreamPlayer2D2" type="AudioStreamPlayer2D" parent="TileManager" unique_id=1722515111]
+[node name="ElectricSnd" type="AudioStreamPlayer2D" parent="TileManager" unique_id=1722515111]
 stream = ExtResource("3_hbc2u")
 
-[node name="AudioStreamPlayer2D3" type="AudioStreamPlayer2D" parent="TileManager" unique_id=514722608]
+[node name="BlockedRoomSnd" type="AudioStreamPlayer2D" parent="TileManager" unique_id=514722608]
 stream = ExtResource("4_p5x2j")
 
-[node name="AudioStreamPlayer2D4" type="AudioStreamPlayer2D" parent="TileManager" unique_id=748153373]
+[node name="GearSnd" type="AudioStreamPlayer2D" parent="TileManager" unique_id=748153373]
 stream = ExtResource("5_8xkvn")
 
-[node name="AudioStreamPlayer2D5" type="AudioStreamPlayer2D" parent="TileManager" unique_id=1941617130]
+[node name="ButtonSnd" type="AudioStreamPlayer2D" parent="TileManager" unique_id=1941617130]
 stream = ExtResource("6_p5x2j")
 
 [node name="TileMapLayer_fond" type="TileMapLayer" parent="." unique_id=1846092892]
@@ -70,12 +74,12 @@ position = Vector2(304, 304)
 [node name="Roue4" parent="." unique_id=1063086484 instance=ExtResource("5_5crlr")]
 position = Vector2(592, 144)
 
-[node name="Camera2D" type="Camera2D" parent="." unique_id=303345673]
-position = Vector2(120, 72)
-zoom = Vector2(5, 5)
+[node name="Room" parent="." unique_id=565356782 instance=ExtResource("6_a814b")]
+position = Vector2(120, 71)
 
-[node name="Room" parent="Camera2D" unique_id=565356782 instance=ExtResource("6_a814b")]
-position = Vector2(0, -1)
+[node name="Camera2D" type="Camera2D" parent="Room" unique_id=303345673]
+position = Vector2(0, 1)
+zoom = Vector2(5, 5)
 
 [node name="Player" parent="." unique_id=208484436 instance=ExtResource("3_uxrcv")]
 position = Vector2(830, 186)

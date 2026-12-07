@@ -8,7 +8,7 @@ func _ready() -> void:
 	pass # Replace with function body.
 
 
-func manage_move(delta:float) -> void:
+func manage_move(_delta:float) -> void:
 	var y = 0
 	var x = 0
 	if Input.is_action_just_pressed("Player_Up"):
@@ -25,21 +25,18 @@ func manage_move(delta:float) -> void:
 		animated_sprite_2d.set_animation("Side")
 		animated_sprite_2d.flip_h = false
 		x = 1
-		
 	if x == 0 and y == 0 : 
 		return
-	
 	var direction = Vector2(x,y)
 	if direction == Vector2(0,0) : 
 		return 
-	
 	var correction_pos = tile_manager.Update(direction)
 	if correction_pos == Vector2(0,0) :
 		# run animation error
 		return
 	else :
 		# run animation move
-		
+	
 		position = position + correction_pos
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.

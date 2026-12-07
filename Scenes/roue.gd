@@ -1,5 +1,7 @@
 extends Node2D
 
+class_name Gear
+
 @export var animated_sprite_2d: AnimatedSprite2D
 func enable_gear(isEnabled: bool) -> void:
 	if isEnabled:
